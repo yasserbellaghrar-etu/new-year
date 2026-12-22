@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>a little something for you</title>
+<meta name="description" content="open when you're ready.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5C1226">
+<meta property="og:title" content="a little something for you">
+<meta property="og:description" content="open when you're ready.">
+<meta property="og:url" content="https://yasserbellaghrar-etu.github.io/new-year/">
+<meta property="og:image" content="https://yasserbellaghrar-etu.github.io/new-year/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cream envelope sealed with deep red wax on a wine background.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="a little something for you">
+<meta name="twitter:description" content="open when you're ready.">
+<meta name="twitter:image" content="https://yasserbellaghrar-etu.github.io/new-year/images/preview.jpg">
+<meta name="twitter:image:alt" content="A cream envelope sealed with deep red wax on a wine background.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235C1226'/%3E%3Cpath d='M32 50S12 39 12 25c0-7 6-12 12-12 3 0 6 2 8 5 2-3 5-5 8-5 6 0 12 5 12 12 0 14-20 25-20 25Z' fill='%23F3E9D6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('us2027')==='1'){document.documentElement.className+=' unlocked';}}catch(e){}</script>
+</head>
+<body class="is-locked">
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+<div class="trail" id="trail" aria-hidden="true"></div>
+
+<div class="gate" id="gate">
+  <div class="gate__bg" aria-hidden="true">
+    <svg class="gate__doodle gate__doodle--a"><use href="#sparkle"/></svg>
+    <svg class="gate__doodle gate__doodle--b"><use href="#star"/></svg>
+    <svg class="gate__doodle gate__doodle--c"><use href="#heart-line"/></svg>
+    <svg class="gate__doodle gate__doodle--d"><use href="#sparkle"/></svg>
+  </div>
+  <div class="gate__card">
+    <p class="kicker">A LITTLE SOMETHING FOR YOU</p>
+    <div class="gate__env" aria-hidden="true">
+      <span class="genv">
+        <span class="genv__letter">For my Wizzy</span>
+        <span class="genv__pocket"></span>
+        <span class="genv__flap"></span>
+        <span class="genv__seal"><svg viewBox="0 0 100 100"><use href="#seal-monogram"/></svg></span>
+      </span>
+    </div>
+    <h1 class="gate__title">Well, hello there, Wizzy <span class="heart-glyph">♡</span></h1>
+    <p class="gate__sub">Type our four digits to open it. Take your time — I'll wait.</p>
+    <div class="code" id="code" aria-label="0 of 4 digits entered">
+      <span class="code__dot"></span><span class="code__dot"></span><span class="code__dot"></span><span class="code__dot"></span>
+    </div>
+    <p class="gate__error" id="gateError" role="alert" aria-live="polite"></p>
+    <div class="keypad" id="keypad">
+      <button class="key" type="button" data-key="1">1</button>
+      <button class="key" type="button" data-key="2">2</button>
+      <button class="key" type="button" data-key="3">3</button>
+      <button class="key" type="button" data-key="4">4</button>
+      <button class="key" type="button" data-key="5">5</button>
+      <button class="key" type="button" data-key="6">6</button>
+      <button class="key" type="button" data-key="7">7</button>
+      <button class="key" type="button" data-key="8">8</button>
+      <button class="key" type="button" data-key="9">9</button>
+      <button class="key key--soft" type="button" data-key="clear" aria-label="Clear">C</button>
+      <button class="key" type="button" data-key="0">0</button>
+      <button class="key key--soft" type="button" data-key="back" aria-label="Delete last digit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H9l-5 6 5 6h11a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Z"/><path d="m12 10 4 4m0-4-4 4"/></svg></button>
+    </div>
+    <div class="hint" id="hint" hidden>
+      <span class="hint__label">HINT</span>
+      <p>the day we started talking :)</p>
+    </div>
+    <p class="gate__note">made only for you · 2027</p>
+  </div>
+</div>
+
+<div class="site" id="site" aria-hidden="true">
+  <header class="hero" id="top">
+    <div class="hero__deco" aria-hidden="true">
+      <svg class="hero__doodle hero__doodle--squiggle"><use href="#squiggle"/></svg>
+      <svg class="hero__doodle hero__doodle--heart"><use href="#heart-crayon"/></svg>
+      <svg class="hero__doodle hero__doodle--spark"><use href="#sparkle"/></svg>
+    </div>
+    <div class="wrap hero__wrap">
+      <div class="hero__copy">
+        <p class="kicker reveal">HAPPY NEW YEAR, MY LOVE</p>
+        <h1 class="hero__title reveal"><span class="script">Us:</span> <span class="hero__years">2026 <span class="hero__arrow">→</span> 2027</span></h1>
+        <p class="hero__tag reveal">for my Wizzy, from Yuzi ♡</p>
+        <div class="counter reveal">
+          <span class="counter__num" id="days">1,148</span>
+          <span class="counter__label">days since the day we started talking</span>
+          <span class="counter__sub">10 · 11 · 2023 — and counting</span>
+        </div>
+        <p class="hero__sub reveal">Twelve months of us, one letter, and a whole new year. Scroll slow, baby — this one's all yours.</p>
+        <a class="btn reveal" href="#year">Walk through our year <svg class="ico ico--btn" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="cover reveal" aria-hidden="false">
+        <svg class="cover__confetti" aria-hidden="true"><use href="#confetti"/></svg>
+        <svg class="cover__balloons" aria-hidden="true"><use href="#balloons"/></svg>
+        <figure class="pol pol--wine pol--cover" style="--tilt:-3deg">
+          <span class="pol__photo"><img src="images/web/cover.jpg" alt="A colorful 2027 cover" width="480" height="854"></span>
+          <figcaption class="pol__cap"><span class="pol__month">2027</span><span class="hand">my favorite person, my favorite year — Wizzy ♡</span></figcaption>
+          <svg class="pol__sticker pol__sticker--bow" aria-hidden="true"><use href="#bow"/></svg>
+        </figure>
+      </div>
+    </div>
+    <a class="hero__scroll" href="#year" aria-hidden="true"><span>scroll slow</span><i></i></a>
+  </header>
+
+  <section class="year" id="year">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="kicker">OUR YEAR · 2026</p>
+        <h2>Twelve months <span class="script">of us</span></h2>
+        <p class="sec-sub">Scroll slow, baby — every month has a little note for you.</p>
+      </header>
+      <div class="months">
+
+        <article class="month reveal">
+          <div class="month__photo">
+            <svg class="crayon-heart crayon-heart--a" aria-hidden="true"><use href="#heart-crayon"/></svg>
+            <svg class="crayon-heart crayon-heart--b" aria-hidden="true"><use href="#heart-crayon"/></svg>
+            <figure class="pol pol--wine pol--port" style="--tilt:-2.4deg">
+              <span class="pol__photo"><img src="images/web/january.jpg" alt="Us in January" loading="lazy" width="960" height="1280"></span>
+              <figcaption class="pol__cap"><span class="pol__month">January</span><span class="hand">The year started quietly — and somehow it already felt like you.</span></figcaption>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--tape">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-jan">
+                <span class="tape-note" aria-hidden="true"><span class="tape-note__tape"></span><span class="tape-note__fold"></span></span>
+                <span class="note__hint hand">peel the tape, baby</span>
+              </button>
+              <div class="note__panel" id="note-jan" role="region" aria-label="January's note">
+                <span class="note__month">January</span>
+                <p class="hand">I didn't make a resolution this year. I already have the best thing in my life — and she's reading this.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month month--rev reveal">
+          <div class="month__photo">
+            <figure class="pol pol--wine pol--land" style="--tilt:1.8deg">
+              <span class="pol__photo"><img src="images/web/february.jpg" alt="Us in February" loading="lazy" width="1400" height="1050"></span>
+              <figcaption class="pol__cap"><span class="pol__month">February</span><span class="hand">My favorite love story keeps getting better every chapter.</span></figcaption>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--sticker">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-feb">
+                <span class="envnote envnote--sticker" aria-hidden="true">
+                  <span class="envnote__letter"></span><span class="envnote__pocket"></span><span class="envnote__flap"></span>
+                  <span class="envnote__seal envnote__seal--heart"><svg viewBox="0 0 48 48"><use href="#heart"/></svg></span>
+                </span>
+                <span class="note__hint hand">pop the heart, babe</span>
+              </button>
+              <div class="note__panel" id="note-feb" role="region" aria-label="February's note">
+                <span class="note__month">February</span>
+                <p class="hand">I was never big on love month. With you, I get it now: I'd choose you on the 14th, on a random Tuesday, on every day in between.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month reveal">
+          <div class="month__photo">
+            <figure class="pol pol--cream pol--port" style="--tilt:2.2deg">
+              <span class="cream-tape cream-tape--tl" aria-hidden="true"></span><span class="cream-tape cream-tape--br" aria-hidden="true"></span>
+              <span class="pol__photo"><img src="images/web/march.jpg" alt="You in March" loading="lazy" width="1050" height="1400"></span>
+              <figcaption class="pol__cap"><span class="pol__month">March</span><span class="hand">Spring started showing off, and you still outshone it.</span></figcaption>
+              <svg class="cream-heart" aria-hidden="true"><use href="#heart"/></svg>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--ribbon">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-mar">
+                <span class="ribbon-note" aria-hidden="true"><span class="ribbon-note__card"></span><span class="ribbon-note__ribbon"></span></span>
+                <span class="note__hint hand">untie the ribbon, baby</span>
+              </button>
+              <div class="note__panel" id="note-mar" role="region" aria-label="March's note">
+                <span class="note__month">March</span>
+                <p class="hand">You have this way of making everything softer. The days get lighter, the bad moods don't last, and somehow I'm always smiling at my phone.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month month--rev reveal">
+          <div class="month__photo">
+            <svg class="crayon-heart crayon-heart--a" aria-hidden="true"><use href="#heart-crayon"/></svg>
+            <figure class="pol pol--wine pol--port pol--stickered" style="--tilt:-2deg">
+              <span class="pol__photo"><img src="images/web/april.jpg" alt="Us in April" loading="lazy" width="1050" height="1400"></span>
+              <figcaption class="pol__cap"><span class="pol__month">April</span><span class="hand">Puddles, silly faces, and you — my kind of perfect.</span></figcaption>
+              <svg class="pol__sticker pol__sticker--bow" aria-hidden="true"><use href="#bow"/></svg>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--wax">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-apr">
+                <span class="envnote" aria-hidden="true">
+                  <span class="envnote__letter"></span><span class="envnote__pocket"></span><span class="envnote__flap"></span>
+                  <span class="envnote__seal"><svg viewBox="0 0 100 100"><use href="#seal-rose"/></svg></span>
+                </span>
+                <span class="note__hint hand">break the seal, my love</span>
+              </button>
+              <div class="note__panel" id="note-apr" role="region" aria-label="April's note">
+                <span class="note__month">April</span>
+                <p class="hand">I'd sit through any rainy day as long as I get to hear that laugh. You make gray skies feel like a good excuse to stay in and be silly with you.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month reveal">
+          <div class="month__photo">
+            <figure class="pol pol--cream pol--port" style="--tilt:-1.8deg">
+              <span class="cream-tape cream-tape--tl" aria-hidden="true"></span><span class="cream-tape cream-tape--br" aria-hidden="true"></span>
+              <span class="pol__photo"><img src="images/web/may.jpg" alt="You in the garden in May" loading="lazy" width="1050" height="1400"></span>
+              <figcaption class="pol__cap"><span class="pol__month">May</span><span class="hand">May felt like the first page of summer, and you were the best part of the story.</span></figcaption>
+              <svg class="cream-heart" aria-hidden="true"><use href="#heart"/></svg>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--tape">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-may">
+                <span class="tape-note" aria-hidden="true"><span class="tape-note__tape"></span><span class="tape-note__fold"></span></span>
+                <span class="note__hint hand">pull the tape, babe</span>
+              </button>
+              <div class="note__panel" id="note-may" role="region" aria-label="May's note">
+                <span class="note__month">May</span>
+                <p class="hand">Sunshine, long days, and shawarma dates with my favorite girl. I still take full credit for your addiction, by the way. Best decision I ever made.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month month--rev reveal">
+          <div class="month__photo">
+            <svg class="crayon-heart crayon-heart--b" aria-hidden="true"><use href="#heart-crayon"/></svg>
+            <figure class="pol pol--wine pol--port" style="--tilt:2.4deg">
+              <span class="pol__photo"><img src="images/web/june.jpg" alt="Us in June" loading="lazy" width="960" height="1280"></span>
+              <figcaption class="pol__cap"><span class="pol__month">June</span><span class="hand">Six months down, a lifetime of your cute face to go.</span></figcaption>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--sticker">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-jun">
+                <span class="envnote envnote--sticker" aria-hidden="true">
+                  <span class="envnote__letter"></span><span class="envnote__pocket"></span><span class="envnote__flap"></span>
+                  <span class="envnote__seal envnote__seal--heart"><svg viewBox="0 0 48 48"><use href="#heart"/></svg></span>
+                </span>
+                <span class="note__hint hand">tap the heart, baby</span>
+              </button>
+              <div class="note__panel" id="note-jun" role="region" aria-label="June's note">
+                <span class="note__month">June</span>
+                <p class="hand">Halfway through the year and you still give me butterflies. Your name pops up on my phone and I drop everything. I hope that never changes.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month reveal">
+          <div class="month__photo">
+            <figure class="pol pol--cream pol--port" style="--tilt:1.8deg">
+              <span class="cream-tape cream-tape--tl" aria-hidden="true"></span><span class="cream-tape cream-tape--br" aria-hidden="true"></span>
+              <span class="pol__photo"><img src="images/web/july.jpg" alt="You in July" loading="lazy" width="1050" height="1400"></span>
+              <figcaption class="pol__cap"><span class="pol__month">July</span><span class="hand">Hot girl summer? No — Wizzy summer. Way better.</span></figcaption>
+              <svg class="cream-heart" aria-hidden="true"><use href="#heart"/></svg>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--ribbon">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-jul">
+                <span class="ribbon-note" aria-hidden="true"><span class="ribbon-note__card"></span><span class="ribbon-note__ribbon"></span></span>
+                <span class="note__hint hand">pull the ribbon, baby</span>
+              </button>
+              <div class="note__panel" id="note-jul" role="region" aria-label="July's note">
+                <span class="note__month">July</span>
+                <p class="hand">Fireworks had a lot to live up to this year, because I've already seen the way you light up. They lost.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month month--rev reveal">
+          <div class="month__photo">
+            <svg class="crayon-heart crayon-heart--a" aria-hidden="true"><use href="#heart-crayon"/></svg>
+            <figure class="pol pol--wine pol--port" style="--tilt:-2.2deg">
+              <span class="pol__photo"><img src="images/web/august.jpg" alt="You with flowers in August" loading="lazy" width="1050" height="1400"></span>
+              <figcaption class="pol__cap"><span class="pol__month">August</span><span class="hand">I brought you flowers, and you still outshone every single one.</span></figcaption>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--wax">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-aug">
+                <span class="envnote" aria-hidden="true">
+                  <span class="envnote__letter"></span><span class="envnote__pocket"></span><span class="envnote__flap"></span>
+                  <span class="envnote__seal"><svg viewBox="0 0 100 100"><use href="#seal-bouquet"/></svg></span>
+                </span>
+                <span class="note__hint hand">break the wax, babe</span>
+              </button>
+              <div class="note__panel" id="note-aug" role="region" aria-label="August's note">
+                <span class="note__month">August</span>
+                <p class="hand">Slow mornings, warm nights, and you. The days were long this month and I still didn't get enough of you. I don't think I ever will.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month reveal">
+          <div class="month__photo">
+            <figure class="pol pol--wine pol--land" style="--tilt:-1.6deg">
+              <span class="pol__photo"><img src="images/web/september.jpg" alt="Us in September" loading="lazy" width="1400" height="1050"></span>
+              <figcaption class="pol__cap"><span class="pol__month">September</span><span class="hand">A new season, the same safe place: you.</span></figcaption>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--tape">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-sep">
+                <span class="tape-note" aria-hidden="true"><span class="tape-note__tape"></span><span class="tape-note__fold"></span></span>
+                <span class="note__hint hand">lift the tape, baby</span>
+              </button>
+              <div class="note__panel" id="note-sep" role="region" aria-label="September's note">
+                <span class="note__month">September</span>
+                <p class="hand">Autumn came in and changed everything except the one thing I was sure of: you're my safe place. Sweater weather, warm hands, and you right beside me.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month month--rev reveal">
+          <div class="month__photo">
+            <figure class="pol pol--cream pol--land" style="--tilt:2deg">
+              <span class="cream-tape cream-tape--tl" aria-hidden="true"></span><span class="cream-tape cream-tape--br" aria-hidden="true"></span>
+              <span class="pol__photo"><img src="images/web/october.jpg" alt="Us in October" loading="lazy" width="1280" height="960"></span>
+              <figcaption class="pol__cap"><span class="pol__month">October</span><span class="hand">You in the background of every picture — and the center of everything else.</span></figcaption>
+              <svg class="cream-heart" aria-hidden="true"><use href="#heart"/></svg>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--sticker">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-oct">
+                <span class="envnote envnote--sticker" aria-hidden="true">
+                  <span class="envnote__letter"></span><span class="envnote__pocket"></span><span class="envnote__flap"></span>
+                  <span class="envnote__seal envnote__seal--heart"><svg viewBox="0 0 48 48"><use href="#heart"/></svg></span>
+                </span>
+                <span class="note__hint hand">peel the heart, my love</span>
+              </button>
+              <div class="note__panel" id="note-oct" role="region" aria-label="October's note">
+                <span class="note__month">October</span>
+                <p class="hand">Pumpkin everything, spooky movies, and somehow you're still the sweetest thing in my life. Every season is better when you're in it.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month reveal">
+          <div class="month__photo month__photo--journal">
+            <figure class="pol pol--journal" style="--tilt:-1.6deg">
+              <svg class="journal__fly" aria-hidden="true"><use href="#butterfly"/></svg>
+              <span class="journal__outer" aria-hidden="true"></span>
+              <span class="journal__mid" aria-hidden="true"></span>
+              <div class="journal__page">
+                <span class="journal__photo"><img src="images/web/november.jpg" alt="Us in November" loading="lazy" width="1050" height="1400"></span>
+                <figcaption class="pol__cap"><span class="pol__month">November</span><span class="hand">The month that gave me you — I'd live it a thousand times.</span></figcaption>
+              </div>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--ribbon">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-nov">
+                <span class="ribbon-note" aria-hidden="true"><span class="ribbon-note__card"></span><span class="ribbon-note__ribbon"></span></span>
+                <span class="note__hint hand">untie the ribbon, baby</span>
+              </button>
+              <div class="note__panel" id="note-nov" role="region" aria-label="November's note">
+                <span class="note__month">November</span>
+                <p class="hand">Three years since we started talking. I didn't know on 10/11 that I was talking to the rest of my life. Thank God we started.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="month month--rev reveal">
+          <div class="month__photo">
+            <svg class="crayon-heart crayon-heart--a" aria-hidden="true"><use href="#heart-crayon"/></svg>
+            <svg class="crayon-heart crayon-heart--b" aria-hidden="true"><use href="#heart-crayon"/></svg>
+            <figure class="pol pol--wine pol--port pol--stickered" style="--tilt:2.2deg">
+              <span class="pol__photo"><img src="images/web/december.jpg" alt="Us being silly in December" loading="lazy" width="720" height="1280"></span>
+              <figcaption class="pol__cap"><span class="pol__month">December</span><span class="hand">December, you, and a whole new year waiting for us — best. feeling. ever.</span></figcaption>
+              <svg class="pol__sticker pol__sticker--bow" aria-hidden="true"><use href="#bow"/></svg>
+              <svg class="pol__sticker pol__sticker--cherry" aria-hidden="true"><use href="#cherry"/></svg>
+            </figure>
+          </div>
+          <div class="month__note">
+            <div class="note note--wax">
+              <button class="note__closed" type="button" aria-expanded="false" aria-controls="note-dec">
+                <span class="envnote" aria-hidden="true">
+                  <span class="envnote__letter"></span><span class="envnote__pocket"></span><span class="envnote__flap"></span>
+                  <span class="envnote__seal"><svg viewBox="0 0 100 100"><use href="#seal-monogram"/></svg></span>
+                </span>
+                <span class="note__hint hand">break the very last seal</span>
+              </button>
+              <div class="note__panel" id="note-dec" role="region" aria-label="December's note">
+                <span class="note__month">December</span>
+                <p class="hand">And just like that, we made it to the end of my favorite year. Twelve months of you — not a single one I'd trade. Here's to all the years we still get.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="reasons" id="reasons">
+    <div class="wrap">
+      <header class="sec-head sec-head--center reveal">
+        <p class="kicker">REASONS I LOVE YOU</p>
+        <h2>Flip one, <span class="script">baby</span></h2>
+        <p class="sec-sub">Six little reasons — and a hundred more where these came from.</p>
+      </header>
+      <div class="flip-grid">
+        <button class="flip reveal" type="button" aria-pressed="false">
+          <span class="flip__inner">
+            <span class="flip__face flip__front"><span class="flip__no">01</span><svg class="ico ico--heart" aria-hidden="true"><use href="#heart"/></svg><span class="hand">tap me, baby</span></span>
+            <span class="flip__face flip__back"><span class="hand">The way you say “Yuzi” — I'd answer to it forever.</span></span>
+          </span>
+        </button>
+        <button class="flip reveal" type="button" aria-pressed="false">
+          <span class="flip__inner">
+            <span class="flip__face flip__front"><span class="flip__no">02</span><svg class="ico ico--heart" aria-hidden="true"><use href="#heart"/></svg><span class="hand">tap me, baby</span></span>
+            <span class="flip__face flip__back"><span class="hand">Your laugh. I'd tell the same joke a hundred times just to hear it again.</span></span>
+          </span>
+        </button>
+        <button class="flip reveal" type="button" aria-pressed="false">
+          <span class="flip__inner">
+            <span class="flip__face flip__front"><span class="flip__no">03</span><svg class="ico ico--heart" aria-hidden="true"><use href="#heart"/></svg><span class="hand">tap me, baby</span></span>
+            <span class="flip__face flip__back"><span class="hand">Shawarma nights with you. (And yes, I still take full credit for your addiction.)</span></span>
+          </span>
+        </button>
+        <button class="flip reveal" type="button" aria-pressed="false">
+          <span class="flip__inner">
+            <span class="flip__face flip__front"><span class="flip__no">04</span><svg class="ico ico--heart" aria-hidden="true"><use href="#heart"/></svg><span class="hand">tap me, baby</span></span>
+            <span class="flip__face flip__back"><span class="hand">You make ordinary days feel like plans I'd wait all week for.</span></span>
+          </span>
+        </button>
+        <button class="flip reveal" type="button" aria-pressed="false">
+          <span class="flip__inner">
+            <span class="flip__face flip__front"><span class="flip__no">05</span><svg class="ico ico--heart" aria-hidden="true"><use href="#heart"/></svg><span class="hand">tap me, baby</span></span>
+            <span class="flip__face flip__back"><span class="hand">Your hugs feel like the safest place in the world.</span></span>
+          </span>
+        </button>
+        <button class="flip reveal" type="button" aria-pressed="false">
+          <span class="flip__inner">
+            <span class="flip__face flip__front"><span class="flip__no">06</span><svg class="ico ico--heart" aria-hidden="true"><use href="#heart"/></svg><span class="hand">tap me, baby</span></span>
+            <span class="flip__face flip__back"><span class="hand">You love me like I'm worth it, even on days I don't feel it.</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="heart-sec" id="love">
+    <div class="wrap">
+      <p class="kicker kicker--light reveal">JUST BETWEEN US</p>
+      <h2 class="reveal">Tap the heart, <span class="script">baby</span></h2>
+      <p class="sec-sub sec-sub--light reveal">A little message for every tap. Keep going — the tenth one's my favorite.</p>
+      <div class="heart-stage reveal" id="heartStage">
+        <svg class="heart-stage__spark heart-stage__spark--a" aria-hidden="true"><use href="#sparkle"/></svg>
+        <svg class="heart-stage__spark heart-stage__spark--b" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="heart-stage__spark heart-stage__spark--c" aria-hidden="true"><use href="#sparkle"/></svg>
+        <button class="big-heart" id="heartBtn" type="button" aria-label="Tap the heart for a little message">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#heart"/></svg>
+        </button>
+        <p class="heart-msg hand" id="heartMsg" aria-live="polite">tap me, baby</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="letter-sec" id="letter">
+    <div class="wrap">
+      <header class="sec-head sec-head--center reveal">
+        <p class="kicker kicker--light">A LETTER FOR YOU</p>
+        <h2>Open it <span class="script">slowly</span></h2>
+        <p class="sec-sub sec-sub--light">I wrote this one about a hundred times in my head before I finally wrote it down.</p>
+      </header>
+      <div class="letter-stage reveal">
+        <button class="letter-env" id="letterEnv" type="button" aria-expanded="false" aria-controls="letterSheet" aria-label="Break the wax seal and open the letter">
+          <span class="env">
+            <span class="env__letter"><span class="hand">For my Wizzy</span></span>
+            <span class="env__pocket"></span>
+            <span class="env__flap"></span>
+            <span class="env__seal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal-rose"/></svg></span>
+          </span>
+        </button>
+        <p class="letter-hint hand" id="letterHint">break the seal, baby</p>
+
+        <article class="sheet" id="letterSheet" hidden aria-label="A letter for Wizzy">
+          <svg class="sheet__fly" aria-hidden="true"><use href="#butterfly"/></svg>
+          <div class="sheet__page">
+            <p class="sheet__hello hand">Wizzy, my love,</p>
+            <p class="hand">I didn't make a resolution this year. I already have the best thing in my life — and she's reading this.</p>
+            <p class="hand">I was never big on love month. With you, I get it now: I'd choose you on the 14th, on a random Tuesday, on every day in between.</p>
+            <p class="hand">You have this way of making everything softer. The days get lighter, the bad moods don't last, and somehow I'm always smiling at my phone.</p>
+            <p class="hand">I'd sit through any rainy day as long as I get to hear that laugh. You make gray skies feel like a good excuse to stay in and be silly with you.</p>
+            <p class="hand">Sunshine, long days, and shawarma dates with my favorite girl. I still take full credit for your addiction, by the way. Best decision I ever made.</p>
+            <p class="hand">Halfway through the year and you still give me butterflies. Your name pops up on my phone and I drop everything. I hope that never changes.</p>
+            <p class="hand">Fireworks had a lot to live up to this year, because I've already seen the way you light up. They lost.</p>
+            <p class="hand">Slow mornings, warm nights, and you. The days were long this month and I still didn't get enough of you. I don't think I ever will.</p>
+            <p class="hand">Autumn came in and changed everything except the one thing I was sure of: you're my safe place. Sweater weather, warm hands, and you right beside me.</p>
+            <p class="hand">Pumpkin everything, spooky movies, and somehow you're still the sweetest thing in my life. Every season is better when you're in it.</p>
+            <p class="hand">Three years since we started talking. I didn't know on 10/11 that I was talking to the rest of my life. Thank God we started.</p>
+            <p class="hand">And just like that, we made it to the end of my favorite year. Twelve months of you — not a single one I'd trade. Here's to all the years we still get.</p>
+            <p class="hand">Thank you for every laugh, every hug, every ordinary day you turned into something I looked forward to, and for loving me even on the days I'm not easy to love. I built this with my own two hands because you deserve more than a simple "Happy New Year" — you deserve the whole sky.</p>
+            <p class="sheet__end hand">hope you like it a hobi. sf rah sala l website hehe</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale" id="finale">
+    <canvas class="finale__canvas" id="fwCanvas" aria-hidden="true"></canvas>
+    <div class="finale__confetti" id="finaleConfetti" aria-hidden="true"></div>
+    <div class="wrap finale__wrap">
+      <p class="kicker kicker--light reveal">12:00 AM · 01 · 01 · 2027</p>
+      <h2 class="reveal">Happy New Year, <span class="script">my Wizzy</span></h2>
+      <p class="sec-sub sec-sub--light reveal">The year's turning. There's one more thing I want to say.</p>
+      <button class="btn btn--gold reveal" id="lastBtn" type="button" aria-expanded="false" aria-controls="finaleReveal">one last thing…</button>
+      <div class="finale__reveal" id="finaleReveal" hidden>
+        <div class="finale__note">
+          <p>Happy New Year, my Wizzy.</p>
+          <p>Thank you for making 2026 feel like the best chapter of my life. I don't know what 2027 has planned, but I know I want to walk into it holding your hand.</p>
+          <p>I love you more than shawarma — and you know how serious that is.</p>
+          <p>Here's to us, baby.</p>
+          <p class="finale__sign hand">Yuzi ♡</p>
+        </div>
+        <button class="btn btn--ghost" id="fwBtn" type="button">Light up the sky ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Made with all my heart (and a little bit of code) — for Wizzy, from Yuzi ♡ · 2027</p>
+  </footer>
+</div>
+
+<audio id="song" src="music/song.mp3" loop preload="none"></audio>
+<div class="music" id="music" hidden>
+  <button class="music__btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Play Softcore">
+    <span class="music__note" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+    <span class="music__label"><strong>Softcore</strong><small id="musicState">tap to play</small></span>
+    <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</div>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="heart" viewBox="0 0 48 48">
+      <path d="M24 42S6 32 6 19.5C6 12 12 7 18.5 7c2.6 0 4.6 1.2 5.5 2.6C24.9 8.2 26.9 7 29.5 7 36 7 42 12 42 19.5 42 32 24 42 24 42Z" fill="currentColor"/>
+      <path d="M24 39.4S9 30.6 9 19.8c0-2.8.9-5.2 2.4-7 .6 9.5 5.6 19.3 12.6 26.6Z" fill="#000" opacity=".17"/>
+      <path d="M14.6 15.2c1-2.6 3-4.2 5.6-4.6" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" opacity=".62"/>
+      <circle cx="16.2" cy="21" r="1.7" fill="#FFF" opacity=".42"/>
+    </symbol>
+    <symbol id="heart-line" viewBox="0 0 48 48">
+      <path d="M24 41.5S8.5 32.6 8.5 20.4C8.5 13.2 14 9 19.8 9c2.4 0 4.2 1.3 4.2 1.3S25.8 9 28.2 9C34 9 39.5 13.2 39.5 20.4 39.5 32.6 24 41.5 24 41.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="heart-crayon" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 41S9 31.5 9 20c0-6.5 5-11 10.5-11 2.2 0 4 1 4.5 2.4.5-1.4 2.3-2.4 4.5-2.4C34 9 39 13.5 39 20c0 11.5-15 21-15 21Z" stroke-width="3.6"/>
+        <path d="M22 39.4S8 30.6 7.2 20.2c-.4-5 2.2-8.8 6-10.6" stroke-width="1.4" opacity=".7"/>
+        <path d="M26 40.6c3.6-3 13-11.4 13.6-20.8.2-3.6-.8-6.8-3-9" stroke-width="1.4" opacity=".6"/>
+        <path d="M20 12.6c-2-1.4-4.8-1.8-7-.6" stroke-width="1.2" opacity=".5"/>
+      </g>
+    </symbol>
+    <symbol id="butterfly" viewBox="0 0 100 80">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M50 36C40 14 20 4 10 12 2 20 8 40 26 46 16 50 14 62 22 68c8 6 22 0 28-14Z" fill="currentColor" fill-opacity=".28"/>
+        <path d="M50 36c10-22 30-32 40-24 8 8 2 28-16 34 10 4 12 16 4 22-8 6-22 0-28-14Z" fill="currentColor" fill-opacity=".28"/>
+        <path d="M50 34v26M46 34c-2-6-6-10-12-12M54 34c2-6 6-10 12-12" fill="none"/>
+        <path d="M26 20c6 4 12 10 16 18M22 56c6-2 12-4 18-4M74 20c-6 4-12 10-16 18M78 56c-6-2-12-4-18-4" fill="none" opacity=".7"/>
+        <circle cx="24" cy="28" r="3" fill="currentColor"/><circle cx="76" cy="28" r="3" fill="currentColor"/>
+      </g>
+      <ellipse cx="50" cy="46" rx="3" ry="16" fill="currentColor"/>
+    </symbol>
+    <symbol id="sparkle" viewBox="0 0 40 40"><path d="M20 2c1.8 9.6 6.6 14.4 16.2 16.2C26.6 20 21.8 24.8 20 34.4 18.2 24.8 13.4 20 3.8 18.2 13.4 16.4 18.2 11.6 20 2Z" fill="currentColor"/></symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 3.5l4.9 10.4 11.4 1.4-8.4 7.8 2.2 11.3L20 28.7l-10.1 5.7 2.2-11.3-8.4-7.8 11.4-1.4L20 3.5Z" fill="currentColor"/><path d="M17 11.2c1.4-2.6 3.4-4.3 5.8-5.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".4"/></symbol>
+    <symbol id="flower" viewBox="0 0 40 40">
+      <ellipse cx="20" cy="9" rx="5" ry="7.5" fill="#F2A3B4"/><ellipse cx="20" cy="9" rx="5" ry="7.5" fill="#F2A3B4" transform="rotate(72 20 20)"/><ellipse cx="20" cy="9" rx="5" ry="7.5" fill="#F2A3B4" transform="rotate(144 20 20)"/><ellipse cx="20" cy="9" rx="5" ry="7.5" fill="#F2A3B4" transform="rotate(216 20 20)"/><ellipse cx="20" cy="9" rx="5" ry="7.5" fill="#F2A3B4" transform="rotate(288 20 20)"/><circle cx="20" cy="20" r="5" fill="#E6BE5A"/>
+    </symbol>
+    <symbol id="squiggle" viewBox="0 0 80 20"><path d="M4 12c8-10 12 6 20 0s12 6 20 0 12 6 20 0 8 4 12 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 64 48"><path d="M5 38C16 12 36 8 54 22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M44 12l11 10-13 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="balloons" viewBox="0 0 110 150">
+      <g fill="none" stroke="#B9976B" stroke-width="1.4" stroke-linecap="round"><path d="M30 62c2 24 14 28 24 44"/><path d="M63 50c-2 28-8 36-9 56"/><path d="M86 64c-6 20-22 24-32 36"/></g>
+      <ellipse cx="30" cy="36" rx="19" ry="24" fill="#E87A90"/><path d="M26 61h8l-4 6z" fill="#C95F78"/>
+      <ellipse cx="64" cy="28" rx="17" ry="22" fill="#D4AF37"/><path d="M60 51h8l-4 6z" fill="#B4912A"/>
+      <ellipse cx="88" cy="44" rx="15" ry="19" fill="#FFE8EC" stroke="#E3B8C0" stroke-width="1.4"/><path d="M84 64h8l-4 6z" fill="#E3B8C0"/>
+      <path d="M24 28c2-6 6-9 11-10" fill="none" stroke="#FFF9F5" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+      <path d="M59 20c2-5 5-7 9-8" fill="none" stroke="#FFF9F5" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      <path d="M55 112c-6-8-14-2-10 4l9 8 9-8c4-6-4-12-8-4Z" fill="#E87A90"/>
+    </symbol>
+    <symbol id="firework" viewBox="0 0 100 100">
+      <g fill="none" stroke-linecap="round"><path d="M50 50V14" stroke="#D4AF37" stroke-width="2.4"/><path d="M50 50l24-24" stroke="#E87A90" stroke-width="2.4"/><path d="M50 50h36" stroke="#F2C6D0" stroke-width="2.4"/><path d="M50 50l25 25" stroke="#D4AF37" stroke-width="2.4"/><path d="M50 50v36" stroke="#E87A90" stroke-width="2.4"/><path d="M50 50L26 76" stroke="#F2C6D0" stroke-width="2.4"/><path d="M50 50H14" stroke="#D4AF37" stroke-width="2.4"/><path d="M50 50L26 25" stroke="#E87A90" stroke-width="2.4"/><path d="M50 50l12-33" stroke="#F2C6D0" stroke-width="1.8"/><path d="M50 50l33 12" stroke="#D4AF37" stroke-width="1.8"/><path d="M50 50l-12 33" stroke="#E87A90" stroke-width="1.8"/><path d="M50 50L17 38" stroke="#F2C6D0" stroke-width="1.8"/></g>
+      <g fill="#D4AF37"><circle cx="50" cy="10" r="3"/><circle cx="79" cy="79" r="2.6"/><circle cx="10" cy="50" r="2.6"/><circle cx="67" cy="14" r="2.4"/></g>
+      <g fill="#E87A90"><circle cx="80" cy="22" r="3"/><circle cx="88" cy="50" r="2.6"/><circle cx="14" cy="38" r="2.6"/><circle cx="38" cy="84" r="2.4"/><circle cx="50" cy="90" r="2.6"/></g>
+      <g fill="#FFE8EC"><circle cx="24" cy="24" r="2.8"/><circle cx="62" cy="86" r="2.4"/><circle cx="22" cy="64" r="2.4"/></g>
+    </symbol>
+    <symbol id="confetti" viewBox="0 0 160 90">
+      <rect x="12" y="18" width="11" height="4" rx="2" fill="#E87A90" transform="rotate(-28 12 18)"/><rect x="42" y="8" width="4" height="12" rx="2" fill="#D4AF37" transform="rotate(24 42 8)"/><circle cx="70" cy="22" r="3.4" fill="#FFB3C2"/><rect x="96" y="10" width="12" height="4" rx="2" fill="#B9516A" transform="rotate(38 96 10)"/><circle cx="126" cy="24" r="3" fill="#D4AF37"/><rect x="144" y="14" width="5" height="11" rx="2" fill="#E87A90" transform="rotate(-36 144 14)"/><path d="M24 64l5-7 5 7z" fill="#D4AF37"/><circle cx="52" cy="72" r="3" fill="#E87A90"/><rect x="74" y="60" width="11" height="4" rx="2" fill="#FFB3C2" transform="rotate(-40 74 60)"/><path d="M104 72l6-2-2 6z" fill="#B9516A"/><rect x="126" y="60" width="4" height="11" rx="2" fill="#D4AF37" transform="rotate(30 126 60)"/><circle cx="148" cy="70" r="3" fill="#E87A90"/><path d="M62 40l3 6 7 .8-5 4.6 1.4 6.8L62 54.8 55.2 58l1.4-6.8-5-4.6 7-.8z" fill="#D4AF37" opacity=".85"/><path d="M132 42l2.4 4.8 5.4.6-4 3.6 1.1 5.2-4.9-2.8-4.9 2.8 1.1-5.2-4-3.6 5.4-.6z" fill="#FFE8EC" stroke="#E3B8C0" stroke-width=".8"/>
+    </symbol>
+    <symbol id="stamp" viewBox="0 0 80 96">
+      <rect x="6" y="6" width="68" height="84" rx="4" fill="#FFE8EC" stroke="#E87A90" stroke-width="2" stroke-dasharray="3 4"/>
+      <rect x="16" y="16" width="48" height="52" rx="2" fill="#FFF9F5" stroke="#D4AF37" stroke-width="1.5"/>
+      <text x="40" y="42" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#3A242B">US</text>
+      <text x="40" y="58" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" letter-spacing="2" fill="#B8576B">2027</text>
+      <path d="M52 82h16" stroke="#3A242B" stroke-width="2" opacity=".55"/>
+    </symbol>
+    <symbol id="bow" viewBox="0 0 100 100">
+      <path d="M47 46C40 34 25 27 15 32c-9 4-11 15-6 23 5 9 19 12 32 6z"/><path d="M53 46c7-12 22-19 32-14 9 4 11 15 6 23-5 9-19 12-32 6z"/><path d="M46 50c-4 11-11 20-21 27-5 3-11 0-10-6 1-9 8-16 17-20z"/><path d="M54 50c4 11 11 20 21 27 5 3 11 0 10-6-1-9-8-16-17-20z"/><ellipse cx="50" cy="47" rx="8.5" ry="7.5"/><path d="M26 34c6-3 13-1 18 4M74 34c-6-3-13-1-18 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".32"/>
+    </symbol>
+    <symbol id="cherry" viewBox="0 0 100 100">
+      <path d="M44 60C44 44 49 32 57 23M59 60c0-16 4-28 10-36" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M57 23c8-8 18-9 26-4-6 8-16 11-26 4z" fill="#7E8A4A"/>
+      <circle cx="35" cy="70" r="15"/><circle cx="66" cy="68" r="15"/>
+      <circle cx="30" cy="64" r="4" fill="#fff" opacity=".34"/><circle cx="61" cy="62" r="4" fill="#fff" opacity=".34"/>
+    </symbol>
+    <path id="wax-blob" d="M50 5C60 3 66 9 74 13 84 17 89 26 88 36 87 46 93 52 89 62 85 72 75 75 67 81 59 87 46 89 36 85 26 81 20 73 12 67 4 61 3 50 7 40 11 30 13 19 21 13 29 7 40 7 50 5Z"/>
+    <g id="wax-base">
+      <use href="#wax-blob" fill="#9E1B2F"/><use href="#wax-blob" fill="none" stroke="#5A0B1A" stroke-width="3" opacity=".6"/>
+      <circle cx="50" cy="49" r="31.5" fill="none" stroke="#64101F" stroke-width="3" opacity=".5"/><circle cx="50" cy="49" r="28.5" fill="none" stroke="#F6A6B2" stroke-width="1.3" opacity=".38"/>
+      <ellipse cx="35" cy="23" rx="19" ry="8.5" fill="#fff" opacity=".2" transform="rotate(-26 35 23)"/><ellipse cx="68" cy="77" rx="15" ry="6" fill="#3B0713" opacity=".28" transform="rotate(-24 68 77)"/>
+    </g>
+    <symbol id="seal-rose" viewBox="0 0 100 100">
+      <use href="#wax-base"/>
+      <g fill="#741124" stroke="#F6A6B2" stroke-width=".8" stroke-opacity=".4"><circle cx="50" cy="46" r="14"/><path d="M50 18c-9 0-16 5-18 12 5-4 12-5 18-3 6-2 13-1 18 3-2-7-9-12-18-12z"/><path d="M36 64c-8 0-14-4-17-11 8-1 15 3 18 9zM64 64c8 0 14-4 17-11-8-1-15 3-18 9z"/></g>
+      <g fill="none" stroke="#A62B44" stroke-width="2" opacity=".85"><circle cx="50" cy="46" r="9"/><circle cx="50" cy="46" r="4.6"/></g>
+      <path d="M43 40c2-3 6-5 10-5" fill="none" stroke="#FFD9DE" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="seal-heart" viewBox="0 0 100 100">
+      <use href="#wax-base"/><use href="#wax-blob" fill="#6E3B2A" opacity=".24"/>
+      <circle cx="50" cy="49" r="24" fill="none" stroke="#741124" stroke-width="5.5" stroke-dasharray="1.5 6.4" stroke-linecap="round"/>
+      <path d="M50 64S36 55 36 45.5c0-5.4 4.6-9.5 9.5-9.5 2 0 3.4.9 4.5 2.2 1.1-1.3 2.5-2.2 4.5-2.2 4.9 0 9.5 4.1 9.5 9.5C64 55 50 64 50 64z" fill="#741124" stroke="#F6A6B2" stroke-width=".8" stroke-opacity=".4"/>
+      <path d="M42 42c1.2-2 3.2-3.2 5.4-3.4" fill="none" stroke="#FFD9DE" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="seal-bouquet" viewBox="0 0 100 100">
+      <use href="#wax-base"/><use href="#wax-blob" fill="#B8405A" opacity=".14"/>
+      <g stroke="#741124" stroke-width="2.8" fill="none" stroke-linecap="round"><path d="M50 66V44M50 58L39 42M50 58l11-16"/></g>
+      <g fill="#741124" stroke="#F6A6B2" stroke-width=".7" stroke-opacity=".4">
+        <path d="M50 42S40 35 40 28c0-4 3.4-7 7-7 1.4 0 2.4.7 3 1.7.6-1 1.6-1.7 3-1.7 3.6 0 7 3 7 7 0 7-10 14-10 14z" transform="translate(-19 -2) scale(.92) translate(19 2)"/>
+        <path d="M50 42S40 35 40 28c0-4 3.4-7 7-7 1.4 0 2.4.7 3 1.7.6-1 1.6-1.7 3-1.7 3.6 0 7 3 7 7 0 7-10 14-10 14z" transform="translate(10 -4) scale(.88)"/>
+        <path d="M50 42S40 35 40 28c0-4 3.4-7 7-7 1.4 0 2.4.7 3 1.7.6-1 1.6-1.7 3-1.7 3.6 0 7 3 7 7 0 7-10 14-10 14z" transform="translate(-8.4 -12) scale(.84)"/>
+        <path d="M47 68c-5-4-10-4-12-1-1 3 4 5 12 3zM53 68c5-4 10-4 12-1 1 3-4 5-12 3z"/><path d="M50 74l-4 6M50 74l4 6" fill="none" stroke-width="2.4"/>
+      </g>
+    </symbol>
+    <symbol id="seal-sprig" viewBox="0 0 100 100">
+      <use href="#wax-base"/><use href="#wax-blob" fill="#6E3B2A" opacity=".2"/>
+      <g fill="#741124" stroke="#F6A6B2" stroke-width=".7" stroke-opacity=".38">
+        <path d="M50 78V24" fill="none" stroke="#741124" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="41" cy="36" rx="8" ry="3.6" transform="rotate(-34 41 36)"/><ellipse cx="59" cy="36" rx="8" ry="3.6" transform="rotate(34 59 36)"/>
+        <ellipse cx="40" cy="48" rx="8.4" ry="3.8" transform="rotate(-32 40 48)"/><ellipse cx="60" cy="48" rx="8.4" ry="3.8" transform="rotate(32 60 48)"/>
+        <ellipse cx="42" cy="60" rx="8" ry="3.6" transform="rotate(-30 42 60)"/><ellipse cx="58" cy="60" rx="8" ry="3.6" transform="rotate(30 58 60)"/>
+        <ellipse cx="50" cy="24" rx="3.8" ry="7"/>
+      </g>
+    </symbol>
+    <symbol id="seal-tulip" viewBox="0 0 100 100">
+      <use href="#wax-base"/><use href="#wax-blob" fill="#7A3B4E" opacity=".22"/>
+      <g fill="#741124" stroke="#F6A6B2" stroke-width=".8" stroke-opacity=".4">
+        <path d="M37 34c3 0 4-2 4-6 2 2 5 3 9 3s7-1 9-3c0 4 1 6 4 6 0 13-5 22-13 27-8-5-13-14-13-27z"/>
+        <path d="M50 64v20" fill="none" stroke="#741124" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M50 76c-7-1-12-4-15-9 7-1 13 2 15 9z"/><path d="M50 82c7-1 11-4 13-8-6-1-11 2-13 8z"/>
+      </g>
+      <path d="M43 36c1 6 3 12 7 16" fill="none" stroke="#FFD9DE" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+    <symbol id="seal-monogram" viewBox="0 0 100 100">
+      <use href="#wax-base"/><use href="#wax-blob" fill="#5A0B1A" opacity=".22"/>
+      <text x="35" y="64" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-style="italic" font-size="31" fill="#F2CE84">W</text>
+      <text x="66" y="64" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-style="italic" font-size="27" fill="#F2CE84">Y</text>
+      <path d="M50 39c-3-2.4-5-3.6-5-5.6 0-1.4 1.2-2.6 2.6-2.6 1 0 1.8.5 2.4 1.3.6-.8 1.4-1.3 2.4-1.3 1.4 0 2.6 1.2 2.6 2.6 0 2-2 3.2-5 5.6z" fill="#F2CE84"/>
+      <path d="M32 72c8 3 28 3 36 0" fill="none" stroke="#F2CE84" stroke-width="1.6" stroke-linecap="round" opacity=".65"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="script.js"></script>
+</body>
+</html>
