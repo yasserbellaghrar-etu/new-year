@@ -18,13 +18,6 @@
       try { navigator.vibrate(ms); } catch (e) {}
     }
   }
-  function storageGet(key) {
-    try { return window.localStorage.getItem(key); } catch (e) { return null; }
-  }
-  function storageSet(key, val) {
-    try { window.localStorage.setItem(key, val); } catch (e) {}
-  }
-
   var unlocked = docEl.classList.contains('unlocked');
   var site = $('#site');
   var gate = $('#gate');
@@ -79,7 +72,7 @@
       gate.classList.add('is-ok');
       setGateError('there you are, Wizzy ♡', true);
       if (hintEl) hintEl.hidden = true;
-      storageSet('us2027', '1');
+      // the gate is deliberately not remembered: every visit starts at the passcode
       tryPlayMusic(true, true); // called inside the tap that unlocked it, so audio is allowed
       dotTimer = window.setTimeout(function () {
         finishUnlock(false);
@@ -299,24 +292,77 @@
   var letterEnv = $('#letterEnv');
   var letterStage = $('.letter-stage');
   var letterSheet = $('#letterSheet');
+  var letterPage = $('#letterPage');
   if (letterEnv && letterStage && letterSheet) {
+    var letterStarted = false;
+    var unrollMs = reduceMotion ? 420 : 1650;
+    var finishUnfold = function () {
+      if (letterSheet.classList.contains('is-unfolded')) return;
+      letterSheet.style.height = '';
+      letterSheet.style.transition = '';
+      letterSheet.classList.remove('is-unfolding');
+      letterSheet.classList.add('is-unfolded');
+    };
+    letterSheet.addEventListener('transitionend', function (ev) {
+      if (ev.target === letterSheet && ev.propertyName === 'height') finishUnfold();
+    });
     letterEnv.addEventListener('click', function () {
-      if (letterEnv.classList.contains('is-open')) return;
+      if (letterStarted) return;
+      letterStarted = true;
       letterEnv.classList.add('is-open');
       letterEnv.setAttribute('aria-expanded', 'true');
-      vibrate(10);
+      vibrate(12);
+
+      /* slow version: seal breaks, flap opens, letter rises, envelope fades, sheet unrolls */
+      var leaveAt = reduceMotion ? 360 : 1400;
+      var sheetAt = reduceMotion ? 600 : 1740;
+      window.setTimeout(function () {
+        letterStage.classList.add('is-leaving');
+      }, leaveAt);
+
       window.setTimeout(function () {
         letterStage.classList.add('is-open');
         letterSheet.hidden = false;
         letterSheet.setAttribute('tabindex', '-1');
+        letterSheet.classList.remove('is-in', 'is-unfolded');
+        letterSheet.classList.add('is-unfolding');
+
+        /* measure the whole letter at full height */
+        letterSheet.style.transition = 'none';
+        letterSheet.style.height = 'auto';
+        var sheetRect = letterSheet.getBoundingClientRect();
+        var fullH = Math.ceil(sheetRect.height);
+        var paragraphs = letterPage ? Array.prototype.slice.call(letterPage.children) : [];
+        var inkPos = paragraphs.map(function (p) {
+          return p.getBoundingClientRect().top - sheetRect.top;
+        });
+
+        /* each paragraph "writes itself in" just before the unrolling edge reaches it */
+        paragraphs.forEach(function (p, i) {
+          var delay;
+          if (reduceMotion) {
+            delay = 40 + i * 26;
+          } else {
+            delay = 110 + (inkPos[i] / fullH) * unrollMs * 0.82;
+          }
+          p.style.transitionDelay = Math.round(delay) + 'ms';
+        });
+
+        /* fold the sheet shut, then let it unroll */
+        letterSheet.style.height = '0px';
+        void letterSheet.offsetHeight;
+        letterSheet.style.transition = 'height ' + unrollMs + 'ms cubic-bezier(.22,.72,.22,1)';
+        letterSheet.style.height = fullH + 'px';
         window.requestAnimationFrame(function () {
           letterSheet.classList.add('is-in');
         });
+        window.setTimeout(finishUnfold, unrollMs + 180);
+
         try { letterSheet.focus({ preventScroll: true }); } catch (e) { letterSheet.focus(); }
-        var top = letterSheet.getBoundingClientRect().top + window.pageYOffset - 16;
+        var top = letterSheet.getBoundingClientRect().top + window.pageYOffset - 14;
         try { window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' }); }
         catch (e) { window.scrollTo(0, top); }
-      }, reduceMotion ? 80 : 950);
+      }, sheetAt);
     });
   }
 
@@ -508,36 +554,77 @@
     });
   }
 
-  /* ───────────────────────── 11 · FINGER / POINTER TRAIL ───────────────────────── */
+  /* ───────────────────────── 11 · FINGER / POINTER / SCROLL TRAIL ───────────────────────── */
   function initTrail() {
     var trail = $('#trail');
-    if (!trail || reduceMotion) return;
-    var last = 0;
+    if (!trail) return;
+    var lastAt = 0, lastX = 0, lastY = 0, lastKind = -1;
+    var lastPointerAt = 0, lastScrollAt = 0;
+    var minGap = reduceMotion ? 92 : 46;
     var kinds = [
       { id: 'flower', color: '#B8405A' },
       { id: 'heart', color: '#8E1B33' },
       { id: 'sparkle', color: '#D4AF37' },
       { id: 'heart', color: '#B8405A' }
     ];
-    window.addEventListener('pointermove', function (ev) {
-      var now = performance.now();
-      if (now - last < 52) return;
-      last = now;
-      var k = kinds[Math.floor(Math.random() * kinds.length)];
-      var size = 11 + Math.random() * 10;
+
+    function spawn(x, y, size) {
+      var k = Math.floor(Math.random() * kinds.length);
+      if (k === lastKind && Math.random() < 0.6) k = (k + 1) % kinds.length;
+      lastKind = k;
       var item = document.createElement('span');
       item.className = 'trail__item';
       item.setAttribute('aria-hidden', 'true');
-      item.style.left = ev.clientX + 'px';
-      item.style.top = ev.clientY + 'px';
-      item.style.width = size + 'px';
-      item.style.height = size + 'px';
-      item.style.color = k.color;
-      item.style.setProperty('--dx', (Math.random() * 26 - 13).toFixed(0) + 'px');
-      item.style.setProperty('--r', (Math.random() * 50 - 25).toFixed(0) + 'deg');
-      item.innerHTML = svgIcon(k.id);
+      item.style.left = x.toFixed(0) + 'px';
+      item.style.top = y.toFixed(0) + 'px';
+      item.style.width = size.toFixed(1) + 'px';
+      item.style.height = size.toFixed(1) + 'px';
+      item.style.color = kinds[k].color;
+      item.style.setProperty('--dx', (Math.random() * 28 - 18).toFixed(0) + 'px');
+      item.style.setProperty('--r', (Math.random() * 54 - 27).toFixed(0) + 'deg');
+      item.innerHTML = svgIcon(kinds[k].id);
       item.addEventListener('animationend', function () { this.remove(); });
       trail.appendChild(item);
+      while (trail.childElementCount > 30) trail.removeChild(trail.firstElementChild);
+    }
+
+    function spawnNear(x, y) {
+      var now = performance.now();
+      var gap = now - lastAt;
+      if (gap < minGap) return;
+      var dx = x - lastX, dy = y - lastY;
+      if (gap < 220 && dx * dx + dy * dy < 12 * 12) return;
+      lastAt = now; lastX = x; lastY = y; lastPointerAt = now;
+      spawn(x, y, 11 + Math.random() * 10);
+    }
+
+    /* mouse / trackpad / pen */
+    window.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'touch') return;
+      spawnNear(ev.clientX, ev.clientY);
+    }, { passive: true });
+
+    /* iPhone Safari does not fire pointermove while a finger scrolls the page — touchmove does */
+    window.addEventListener('touchmove', function (ev) {
+      var t = ev.touches && ev.touches[0];
+      if (t) spawnNear(t.clientX, t.clientY);
+    }, { passive: true });
+
+    /* and a few little sparkles drift up while the page itself scrolls (wheel, keys, scrollbar) */
+    var lastScrollY = window.pageYOffset || 0;
+    window.addEventListener('scroll', function () {
+      var now = performance.now();
+      var y = window.pageYOffset || 0;
+      if (now - lastPointerAt < 150) { lastScrollY = y; return; }
+      if (now - lastScrollAt < (reduceMotion ? 150 : 78)) return;
+      if (Math.abs(y - lastScrollY) < 10) return;
+      lastScrollAt = now; lastScrollY = y;
+      var vw = window.innerWidth || 360;
+      var vh = window.innerHeight || 640;
+      var leftSide = Math.random() < 0.5;
+      var x = leftSide ? vw * (0.05 + Math.random() * 0.16) : vw * (0.79 + Math.random() * 0.16);
+      var yy = vh * (0.58 + Math.random() * 0.26);
+      spawn(x, yy, 8 + Math.random() * 6);
     }, { passive: true });
   }
 

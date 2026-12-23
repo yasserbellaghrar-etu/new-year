@@ -23,7 +23,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235C1226'/%3E%3Cpath d='M32 50S12 39 12 25c0-7 6-12 12-12 3 0 6 2 8 5 2-3 5-5 8-5 6 0 12 5 12 12 0 14-20 25-20 25Z' fill='%23F3E9D6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
-<script>try{if(localStorage.getItem('us2027')==='1'){document.documentElement.className+=' unlocked';}}catch(e){}</script>
 </head>
 <body class="is-locked">
 <div class="ambient" id="ambient" aria-hidden="true"></div>
@@ -488,31 +487,35 @@
       <div class="letter-stage reveal">
         <button class="letter-env" id="letterEnv" type="button" aria-expanded="false" aria-controls="letterSheet" aria-label="Break the wax seal and open the letter">
           <span class="env">
+            <span class="env__glow" aria-hidden="true"></span>
             <span class="env__letter"><span class="hand">For my Wizzy</span></span>
-            <span class="env__pocket"></span>
-            <span class="env__flap"></span>
-            <span class="env__seal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#seal-rose"/></svg></span>
+            <span class="env__pocket" aria-hidden="true"></span>
+            <span class="env__flap" aria-hidden="true"></span>
+            <span class="env__seal" aria-hidden="true">
+              <span class="env__seal-crack"></span>
+              <svg viewBox="0 0 100 100"><use href="#seal-rose"/></svg>
+            </span>
+            <svg class="env__spark env__spark--a" aria-hidden="true"><use href="#sparkle"/></svg>
+            <svg class="env__spark env__spark--b" aria-hidden="true"><use href="#star"/></svg>
+            <svg class="env__spark env__spark--c" aria-hidden="true"><use href="#sparkle"/></svg>
           </span>
         </button>
         <p class="letter-hint hand" id="letterHint">break the seal, baby</p>
 
         <article class="sheet" id="letterSheet" hidden aria-label="A letter for Wizzy">
           <svg class="sheet__fly" aria-hidden="true"><use href="#butterfly"/></svg>
-          <div class="sheet__page">
+          <span class="sheet__crease sheet__crease--a" aria-hidden="true"></span>
+          <span class="sheet__crease sheet__crease--b" aria-hidden="true"></span>
+          <div class="sheet__page" id="letterPage">
+            <p class="sheet__date">JANUARY 1ST, 2027 · FOR MY WIZZY</p>
             <p class="sheet__hello hand">Wizzy, my love,</p>
-            <p class="hand">I didn't make a resolution this year. I already have the best thing in my life — and she's reading this.</p>
-            <p class="hand">I was never big on love month. With you, I get it now: I'd choose you on the 14th, on a random Tuesday, on every day in between.</p>
-            <p class="hand">You have this way of making everything softer. The days get lighter, the bad moods don't last, and somehow I'm always smiling at my phone.</p>
-            <p class="hand">I'd sit through any rainy day as long as I get to hear that laugh. You make gray skies feel like a good excuse to stay in and be silly with you.</p>
-            <p class="hand">Sunshine, long days, and shawarma dates with my favorite girl. I still take full credit for your addiction, by the way. Best decision I ever made.</p>
-            <p class="hand">Halfway through the year and you still give me butterflies. Your name pops up on my phone and I drop everything. I hope that never changes.</p>
-            <p class="hand">Fireworks had a lot to live up to this year, because I've already seen the way you light up. They lost.</p>
-            <p class="hand">Slow mornings, warm nights, and you. The days were long this month and I still didn't get enough of you. I don't think I ever will.</p>
-            <p class="hand">Autumn came in and changed everything except the one thing I was sure of: you're my safe place. Sweater weather, warm hands, and you right beside me.</p>
-            <p class="hand">Pumpkin everything, spooky movies, and somehow you're still the sweetest thing in my life. Every season is better when you're in it.</p>
-            <p class="hand">Three years since we started talking. I didn't know on 10/11 that I was talking to the rest of my life. Thank God we started.</p>
-            <p class="hand">And just like that, we made it to the end of my favorite year. Twelve months of you — not a single one I'd trade. Here's to all the years we still get.</p>
-            <p class="hand">Thank you for every laugh, every hug, every ordinary day you turned into something I looked forward to, and for loving me even on the days I'm not easy to love. I built this with my own two hands because you deserve more than a simple "Happy New Year" — you deserve the whole sky.</p>
+            <p class="hand">I've been staring at this blank page for a while, because every first line I write feels too small for you. So I'll just start with the truest one: I'm so glad it's you.</p>
+            <p class="hand">Three years ago, on 10/11, I sent you a message without knowing it would change everything. One “hey” turned into my favorite person, my favorite talks, and the best part of my days. Past me really had no idea what he was starting.</p>
+            <p class="hand">Thank you for 2026. For the late-night talks, the silly voices, the way you listen to me even when I'm rambling, and for making me feel like I can be completely myself around you. You have this way of turning a normal day into one I want to remember.</p>
+            <p class="hand">I know I'm not always the best with words out loud. I overthink, I forget things, I say the wrong thing sometimes — but I never forget how lucky I am to have you. So I built you this with my own two hands, because a simple “Happy New Year” didn't feel big enough for what you are to me.</p>
+            <p class="hand">2026 was our year, but I'm not sad to see it end. I get to bring you with me into 2027, and that makes the new year feel less like a change and more like another chapter I get to read with you. More memories, more inside jokes, more late-night food runs, more versions of us we haven't met yet.</p>
+            <p class="hand">So here's to us, baby. To the years behind us and every single one ahead. I hope 2027 is gentle with you, and I hope I get a front-row seat to all of it.</p>
+            <p class="sheet__sign hand">Always yours,<br>Yuzi ♡</p>
             <p class="sheet__end hand">hope you like it a hobi. sf rah sala l website hehe</p>
           </div>
         </article>
